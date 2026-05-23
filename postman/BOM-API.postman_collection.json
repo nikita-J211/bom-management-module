@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "BOM Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@bom.local\",\n  \"password\": \"password\"\n}"
+        },
+        "url": "{{baseUrl}}/login"
+      }
+    },
+    {
+      "name": "List BOMs",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/boms"
+      }
+    },
+    {
+      "name": "Upload BOM",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "project_id", "value": "1", "type": "text" },
+            { "key": "bom_file", "type": "file", "src": "../public/samples/BOM_Template.csv" }
+          ]
+        },
+        "url": "{{baseUrl}}/boms/upload"
+      }
+    },
+    {
+      "name": "BOM Status",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/boms/1/status"
+      }
+    },
+    {
+      "name": "Purchase Intents",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/purchase-intents"
+      }
+    },
+    {
+      "name": "Allocations",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/allocations"
+      }
+    }
+  ]
+}
